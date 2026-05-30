@@ -1,0 +1,339 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API de Cursos - Grupo 4",
+        "description": "Sistema CRUD para la gestión de cursos.",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000",
+            "description": "Servidor Local de Desarrollo"
+        }
+    ],
+    "paths": {
+        "/api/cursos": {
+            "get": {
+                "tags": [
+                    "Cursos"
+                ],
+                "summary": "Obtener lista de cursos",
+                "description": "Retorna una lista con todos los cursos registrados.",
+                "operationId": "getCursosList",
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer",
+                                                "example": 1
+                                            },
+                                            "nombre": {
+                                                "type": "string",
+                                                "example": "Fisica"
+                                            },
+                                            "paralelo": {
+                                                "type": "string",
+                                                "example": "A"
+                                            },
+                                            "jornada": {
+                                                "type": "string",
+                                                "example": "Matutina"
+                                            },
+                                            "aula": {
+                                                "type": "string",
+                                                "example": "Laboratorio 2"
+                                            },
+                                            "semestre": {
+                                                "type": "string",
+                                                "example": "2"
+                                            },
+                                            "created_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            },
+                                            "updated_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Cursos"
+                ],
+                "summary": "Registrar un nuevo curso",
+                "description": "Crea un nuevo registro de curso en la base de datos.",
+                "operationId": "storeCurso",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "paralelo",
+                                    "jornada",
+                                    "aula"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "description": "Nombre del curso o nivel",
+                                        "type": "string",
+                                        "example": "Fisica"
+                                    },
+                                    "paralelo": {
+                                        "description": "Sección o paralelo",
+                                        "type": "string",
+                                        "example": "A"
+                                    },
+                                    "jornada": {
+                                        "description": "Horario/Jornada de clases",
+                                        "type": "string",
+                                        "example": "Matutina"
+                                    },
+                                    "aula": {
+                                        "description": "Ubicación física o aula",
+                                        "type": "string",
+                                        "example": "Laboratorio 2"
+                                    },
+                                    "semestre": {
+                                        "type": "string",
+                                        "example": "2"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Curso creado exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Curso creado exitosamente"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Datos no válidos o faltantes"
+                    }
+                }
+            }
+        },
+        "/api/cursos/{id}": {
+            "get": {
+                "tags": [
+                    "Cursos"
+                ],
+                "summary": "Obtener detalles de un curso",
+                "description": "Retorna los datos de un curso específico por su ID.",
+                "operationId": "getCursoById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del curso",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer"
+                                        },
+                                        "nombre": {
+                                            "type": "string"
+                                        },
+                                        "paralelo": {
+                                            "type": "string"
+                                        },
+                                        "jornada": {
+                                            "type": "string"
+                                        },
+                                        "aula": {
+                                            "type": "string"
+                                        },
+                                        "semestre": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Curso no encontrado"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Cursos"
+                ],
+                "summary": "Actualizar un curso existente",
+                "description": "Modifica los datos de un curso por su ID.",
+                "operationId": "updateCurso",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del curso",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "paralelo",
+                                    "jornada",
+                                    "aula",
+                                    "semestre"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Fisica Modificado"
+                                    },
+                                    "paralelo": {
+                                        "type": "string",
+                                        "example": "B"
+                                    },
+                                    "jornada": {
+                                        "type": "string",
+                                        "example": "Vespertina"
+                                    },
+                                    "aula": {
+                                        "type": "string",
+                                        "example": "Aula 102"
+                                    },
+                                    "semestre": {
+                                        "type": "string",
+                                        "example": "2 mod"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Curso actualizado exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Curso actualizado exitosamente"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Curso no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos no válidos"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Cursos"
+                ],
+                "summary": "Eliminar un curso",
+                "description": "Elimina físicamente el registro del curso de la base de datos.",
+                "operationId": "deleteCurso",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del curso a eliminar",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Curso eliminado exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Curso eliminado exitosamente"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Curso no encontrado"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Cursos",
+            "description": "Cursos"
+        }
+    ]
+}
